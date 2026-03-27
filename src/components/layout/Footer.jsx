@@ -41,7 +41,7 @@ const Footer = () => {
                   <Mail className="w-4 h-4 text-primary" />
                 </div>
                 <span className="text-white/70 text-sm group-hover:text-white transition-colors duration-200">
-                  ahmedbajwa871@gmail.com
+                  khalidawan989@gmail.com
                 </span>
               </a>
 
