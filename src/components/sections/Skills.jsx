@@ -24,6 +24,8 @@ const Skills = () => {
   "CMS & Platforms": [
     skills.find((s) => s.name === "WordPress"),
     skills.find((s) => s.name === "WooCommerce"),
+    skills.find((s) => s.name === "Wix"),
+    skills.find((s) => s.name === "Shopify"),
   ].filter(Boolean),
 
   "Tools & Others": [

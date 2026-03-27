@@ -1,19 +1,24 @@
 import React, { useState, useRef } from 'react'
-import { MessageSquare, Mail, MapPin, Github, Linkedin, MessageCircle, Send } from 'lucide-react'
+import { MessageSquare, Mail, MapPin, Github, Linkedin, MessageCircle, Send, Phone } from 'lucide-react'
 import emailjs from '@emailjs/browser'
 import FadeIn from '../animations/FadeIn'
 
 // ─── Replace these three values with your EmailJS credentials ───
-const EMAILJS_SERVICE_ID  = 'service_blamf0a'   // e.g. 'service_abc123'
-const EMAILJS_TEMPLATE_ID = 'template_5ifkoyc'  // e.g. 'template_xyz456'
-const EMAILJS_PUBLIC_KEY = 'vNvfOSfFdt8LVl22n'   // e.g. 'a1B2c3D4e5F6g7H8'
+const EMAILJS_SERVICE_ID  = 'service_cf8f9pj'   // e.g. 'service_abc123'
+const EMAILJS_TEMPLATE_ID = 'template_38jm874'  // e.g. 'template_xyz456'
+const EMAILJS_PUBLIC_KEY = 'xL3MCz3dN6ed3-dXW'   // e.g. 'a1B2c3D4e5F6g7H8'
 // ────────────────────────────────────────────────────────────────
 
 const contactInfo = [
   {
     icon: <Mail className="w-5 h-5 text-primary" />,
     label: 'Email',
-    value: 'ahmedbajwa871@gmail.com',
+    value: 'khalidawan989@gmail.com',
+  },
+   {
+    icon: <Phone className="w-5 h-5 text-primary" />,
+    label: 'Phone',
+    value: '+923481890050',
   },
   {
     icon: <MapPin className="w-5 h-5 text-primary" />,
@@ -23,9 +28,9 @@ const contactInfo = [
 ]
 
 const socials = [
-  { icon: <Github className="w-5 h-5" />, href: "https://github.com/yourusername", label: 'GitHub' },
-  { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/muhammad-ahmad-bajwa-532413213/", label: 'LinkedIn' },
-  { icon: <MessageCircle className="w-5 h-5" />, href: "https://wa.me/923315525004", label: 'WhatsApp' },
+  { icon: <Github className="w-5 h-5" />, href: "https://github.com/khalidawan785", label: 'GitHub' },
+  { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/khalid-awan-16ba64192/", label: 'LinkedIn' },
+  { icon: <MessageCircle className="w-5 h-5" />, href: "https://wa.me/923481890050", label: 'WhatsApp' },
 ]
 
 const Contact = () => {

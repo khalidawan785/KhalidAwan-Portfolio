@@ -26,7 +26,7 @@ const Footer = () => {
 
           {/* Column 1 — Brand */}
           <div className="flex flex-col gap-5">
-            <h2 className="text-3xl font-bold text-primary">Muhammad Ahmad Bajwa</h2>
+            <h2 className="text-3xl font-bold text-primary">Khalid Awan</h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-xs">
               Crafting seamless digital experiences with modern web technologies.
             </p>
@@ -100,7 +100,7 @@ const Footer = () => {
       <div className="border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/30 text-sm">
-            © 2025 Muhammad Ahmad Bajwa. All rights reserved.
+            © 2025 Khalid Awan. All rights reserved.
           </p>
           <p className="text-white/30 text-sm flex items-center gap-1.5">
             Built with
