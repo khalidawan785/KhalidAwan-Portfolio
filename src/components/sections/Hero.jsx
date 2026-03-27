@@ -4,7 +4,7 @@ import { PERSONAL_INFO, STATS } from "../../utils/constants";
 import { scrollToSection } from "../../hooks/useScrollSpy";
 import FadeIn from "../animations/FadeIn";
 import RadialGradientBackground from "../backgrounds/RadialGradientBackground";
-import ShinyText from './ShinyText';
+import TextType from '../animations/TextType'
 
 
 const Hero = () => {
@@ -27,21 +27,20 @@ const Hero = () => {
                     </div>
                     </FadeIn>
                     <FadeIn delay={100}>
-                        import ShinyText from './ShinyText';
-
-<ShinyText
-  text="✨ Shiny Text Effect"
-  speed={2}
-  delay={0.3}
-  color="#b5b5b5"
-  shineColor="#ffffff"
-  spread={120}
-  direction="left"
-  yoyo={false}
-  pauseOnHover={false}
-  disabled={false}
-/>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-6 leading-tight">Full Stack Web Developer Portfolio</h1>
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-6 leading-tight">
+                        <TextType
+                        text={["Full Stack Web Developer Portfolio",]}
+                        typingSpeed={150}
+                        pauseDuration={1500}
+                        showCursor
+                        cursorCharacter="_"
+                        texts={["","Build some amazing experiences!"]}
+                        deletingSpeed={50}
+                        variableSpeedEnabled={false}
+                        variableSpeedMin={60}
+                        variableSpeedMax={120}
+                        cursorBlinkDuration={0.5}
+                        /></h1>
                     </FadeIn>
                     <FadeIn delay={200}>
                         <p className="text-lg text-white/70 max-v-[550px] mb-8">I build modern, fast, and scalable websites using React, JavaScript, and WordPress. 
