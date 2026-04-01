@@ -4,7 +4,7 @@ import { PERSONAL_INFO, STATS } from "../../utils/constants";
 import { scrollToSection } from "../../hooks/useScrollSpy";
 import FadeIn from "../animations/FadeIn";
 import RadialGradientBackground from "../backgrounds/RadialGradientBackground";
-import TextType from '../animations/TextType';
+import TextType from "../../animations/TextType";
 
 
 const Hero = () => {
