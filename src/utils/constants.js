@@ -1,6 +1,6 @@
 export const PERSONAL_INFO = {
   name: "Khalid Awan",
-  title: "Full Stack Wordpress Developer",
+  title: "WordPress Developer & Automation Specialist",
   email: "khalidawan989@gmail.com",
   location: "Islamabad, Pakistan",
   tagline:
@@ -8,10 +8,10 @@ export const PERSONAL_INFO = {
 
   resume: "/images/Muhammad_Ahmad_Bajwa_Resume.pdf",
   bio: [
-  "I’m a web developer with 3+ years of experience in WordPress, Wix, and Shopify, specializing in creating custom themes, optimizing websites for SEO, and enhancing performance.",
-  "My expertise both front-end and back-end development, including custom plugins, API integrations, React js and WooCommerce setups.",
-  "I focus on clean code, performance optimization, and delivering reliable solutions that improve user experience and business results.",
-  "I enjoy learning new technologies, improving my development workflow, and building products that are both functional and visually engaging."
+  "I’m a Web Developer with 4+ years of experience delivering high-quality, business-focused websites using WordPress, Wix, and Shopify, along with working as a Junior React JS Developer.",
+  "My expertise includes custom WordPress themes, WooCommerce solutions, API integrations, and building automation-ready websites that are optimized for performance, SEO, security, and user experience.",
+  "Alongside web development, I specialize in automation bots and chatbots, helping businesses automate customer support, lead generation, bookings, and internal workflows using AI-powered automation systems.",
+  "I handle both front-end and back-end development, ensuring every solution is secure, scalable, and aligned with business goals."
 ],
 };
 
@@ -21,7 +21,7 @@ export const SOCIAL_LINKS = {
 };
 
 export const STATS = [
-  { label: "Years Experience", value: "2+" },
+  { label: "Years Experience", value: "4+" },
   { label: "Projects Completed", value: "100+" },
   { label: "Technologies", value: "20+" },
   { label: "Client Satisfaction", value: "98%" },
