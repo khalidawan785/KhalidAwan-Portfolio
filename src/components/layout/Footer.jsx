@@ -1,5 +1,5 @@
 import React from 'react'
-import { Mail, MapPin, Github, Linkedin, Dribbble, MessageCircle } from 'lucide-react'
+import { Mail, MapPin, Github, Linkedin, MessageCircle } from 'lucide-react'
 
 const quickLinks = [
   { label: 'About', href: '#about' },
@@ -10,10 +10,9 @@ const quickLinks = [
 ]
 
 const socials = [
-  { icon: <Github className="w-5 h-5" />, href: "https://github.com/yourusername", label: 'GitHub' },
-  { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/muhammad-ahmad-bajwa-532413213/", label: 'LinkedIn' },
-  { icon: <MessageCircle className="w-5 h-5" />, href: "https://wa.me/923315525004", label: 'WhatsApp' },
-  { icon: <Dribbble className="w-5 h-5" />, href: "https://dribbble.com/yourusername", label: 'Dribbble' },
+  { icon: <Github className="w-5 h-5" />, href: "https://github.com/khalidawan785", label: 'GitHub' },
+  { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/khalid-awan-16ba64192/", label: 'LinkedIn' },
+  { icon: <MessageCircle className="w-5 h-5" />, href: "https://wa.me/923481890050", label: 'WhatsApp' },
 ]
 
 const Footer = () => {
@@ -28,13 +27,13 @@ const Footer = () => {
           <div className="flex flex-col gap-5">
             <h2 className="text-3xl font-bold text-primary">Khalid Awan</h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-xs">
-              Crafting seamless digital experiences with modern web technologies.
+              WordPress & Web Developer building business-focused websites, AI chatbots, and automation.
             </p>
 
             {/* Contact info pills */}
             <div className="flex flex-col gap-3 mt-1">
               <a
-                href="mailto:alex@timetoprogram.com"
+                href="mailto:khalidawan989@gmail.com"
                 className="flex items-center gap-3 bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 hover:border-primary/20 hover:bg-white/[0.07] transition-all duration-200 group w-fit"
               >
                 <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
@@ -42,6 +41,20 @@ const Footer = () => {
                 </div>
                 <span className="text-white/70 text-sm group-hover:text-white transition-colors duration-200">
                   khalidawan989@gmail.com
+                </span>
+              </a>
+
+              <a
+                href="https://wa.me/923481890050"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 hover:border-primary/20 hover:bg-white/[0.07] transition-all duration-200 group w-fit"
+              >
+                <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                  <MessageCircle className="w-4 h-4 text-primary" />
+                </div>
+                <span className="text-white/70 text-sm group-hover:text-white transition-colors duration-200">
+                  +92 348 1890050
                 </span>
               </a>
 
@@ -84,7 +97,8 @@ const Footer = () => {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                   target="_blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white/50 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
                 >
                   {s.icon}
@@ -100,7 +114,7 @@ const Footer = () => {
       <div className="border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/30 text-sm">
-            © 2025 Khalid Awan. All rights reserved.
+            © 2026 Khalid Awan. All rights reserved.
           </p>
           <p className="text-white/30 text-sm flex items-center gap-1.5">
             Built with

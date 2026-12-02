@@ -6,7 +6,7 @@ export const PERSONAL_INFO = {
   tagline:
   "Building fast, scalable websites and web applications with modern frontend technologies and WordPress.",
 
-  resume: "/images/Muhammad_Ahmad_Bajwa_Resume.pdf",
+  resume: "/images/Khalid_Awan_Resume.pdf",
   bio: [
   "I’m a Web Developer with 4+ years of experience delivering high-quality, business-focused websites using WordPress, Wix, and Shopify, along with working as a Junior React JS Developer.",
   "My expertise includes custom WordPress themes, WooCommerce solutions, API integrations, and building automation-ready websites that are optimized for performance, SEO, security, and user experience.",

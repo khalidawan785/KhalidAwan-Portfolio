@@ -1,8 +1,19 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { ExternalLink, Github, TrendingUp } from 'lucide-react';
 
 const ProjectCard = ({ project }) => {
   const { title, description, image, technologies, metrics, demoUrl, githubUrl, category } = project;
+  const FRAME_HEIGHT = 220;
+  const imgRef = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const [scrollDistance, setScrollDistance] = useState(0);
+
+  // How far the full-page screenshot can move up inside the frame
+  const measure = () => {
+    if (imgRef.current) setScrollDistance(Math.max(0, imgRef.current.offsetHeight - FRAME_HEIGHT));
+  };
+  // Scroll at a steady speed so long pages don't fly past
+  const scrollSeconds = Math.max(2, scrollDistance / 350);
 
   return (
     <div
@@ -20,24 +31,31 @@ const ProjectCard = ({ project }) => {
       }}
     >
       {/* Image Section */}
-      <div style={{ position: 'relative', height: '220px', overflow: 'hidden', flexShrink: 0 }}>
+      <div
+        style={{ position: 'relative', height: `${FRAME_HEIGHT}px`, overflow: 'hidden', flexShrink: 0 }}
+        onMouseEnter={() => { measure(); setHovered(true); }}
+        onMouseLeave={() => setHovered(false)}
+      >
         <img
+          ref={imgRef}
           src={image}
           alt={title}
+          loading="lazy"
+          onLoad={measure}
           style={{
+            display: 'block',
             width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: 'scale(1)',
-            transition: 'transform 1.8s cubic-bezier(0.16, 1, 0.3, 1)',
+            height: 'auto',
+            transform: hovered ? `translateY(-${scrollDistance}px)` : 'translateY(0)',
+            transition: hovered
+              ? `transform ${scrollSeconds}s linear`
+              : 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
             willChange: 'transform',
           }}
-          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
         />
 
         {/* Dark overlay */}
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.25)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', inset: 0, background: hovered ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.25)', transition: 'background 0.4s ease', pointerEvents: 'none' }} />
 
         {/* Category Badge */}
         <div style={{ position: 'absolute', top: '12px', left: '12px' }}>

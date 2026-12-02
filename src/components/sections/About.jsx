@@ -95,7 +95,7 @@ const About = () => {
                     </FadeIn>
                     <FadeIn delay={400}>
                         <a href={PERSONAL_INFO.resume}
-                            download="Muhammad_Ahmad_Bajwa_Resume.pdf"
+                            download="Khalid_Awan_Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-3 bg-white hover:bg-white/90 text-black rounded-full px-8 py-4 text-base font-medium transition-all duration-300 w-fit group"

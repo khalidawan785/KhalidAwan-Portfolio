@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { projects, categories } from '../../data/projects';
-import { Briefcase, Target, Globe, Palette, Zap, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Briefcase, Target, Globe, Palette, Zap, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
 import ProjectCard from '../ui/ProjectCard';
 import FadeIn from '../animations/FadeIn';
 
@@ -51,9 +51,10 @@ const Projects = () => {
 
     const categoryIcons = {
         'All': Target,
-        'Web Apps': Globe,
-        'UI Components': Palette,
-        'Full Stack': Zap,
+        'WordPress': Globe,
+        'E-commerce': ShoppingCart,
+        'React & Next.js': Zap,
+        'Framer': Palette,
     };
 
     return (
