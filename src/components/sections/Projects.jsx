@@ -1,13 +1,15 @@
 import React, { useState, useRef } from 'react'
 import { projects, categories } from '../../data/projects';
-import { Briefcase, Target, Globe, Palette, Zap, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Briefcase, Target, Globe, Palette, Zap, ShoppingCart, Bot, ChevronLeft, ChevronRight } from 'lucide-react';
 import ProjectCard from '../ui/ProjectCard';
+import ProjectModal from '../ui/ProjectModal';
 import FadeIn from '../animations/FadeIn';
 
 const Projects = () => {
 
     const [activeCategory, setActiveCategory] = useState('All');
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [openProject, setOpenProject] = useState(null);
     const scrollContainerRef = useRef(null);
 
     const filteredProjects = activeCategory === 'All'
@@ -51,6 +53,7 @@ const Projects = () => {
 
     const categoryIcons = {
         'All': Target,
+        'AI & Automation': Bot,
         'WordPress': Globe,
         'E-commerce': ShoppingCart,
         'React & Next.js': Zap,
@@ -131,7 +134,7 @@ const Projects = () => {
                                             flexDirection: 'column',
                                         }}
                                     >
-                                        <ProjectCard project={project} />
+                                        <ProjectCard project={project} onDetails={() => setOpenProject(project)} />
                                     </div>
                                 ))}
                             </div>
@@ -177,6 +180,7 @@ const Projects = () => {
                     </div>
                 </FadeIn>
             </div>
+            {openProject && <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />}
         </section>
     );
 };

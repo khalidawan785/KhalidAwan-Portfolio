@@ -28,6 +28,13 @@ const Skills = () => {
     skills.find((s) => s.name === "Shopify"),
   ].filter(Boolean),
 
+  "AI & Automation": [
+    skills.find((s) => s.name === "AI Chatbots & Bots"),
+    skills.find((s) => s.name === "Workflow Automation"),
+    skills.find((s) => s.name === "Claude Code"),
+    skills.find((s) => s.name === "Python & GenAI"),
+  ].filter(Boolean),
+
   "Tools & Others": [
     skills.find((s) => s.name === "Git & GitHub"),
     skills.find((s) => s.name === "Responsive Design"),
@@ -40,6 +47,7 @@ const Skills = () => {
       Expert: 95,
       Advanced: 80,
       Intermediate: 65,
+      Learning: 35,
     };
     return levels[level] || 50;
   };
@@ -76,7 +84,7 @@ const Skills = () => {
         </FadeIn>
 
         {/* Skills Categories */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {Object.entries(skillCategories).map(
             ([category, categorySkills], categoryIndex) => (
               <FadeIn key={category} delay={categoryIndex * 100}>

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ExternalLink, Github, TrendingUp } from 'lucide-react';
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, onDetails }) => {
   const { title, description, image, technologies, metrics, demoUrl, githubUrl, category } = project;
   const FRAME_HEIGHT = 220;
   const imgRef = useRef(null);
@@ -166,6 +166,15 @@ const ProjectCard = ({ project }) => {
             </span>
           ))}
         </div>
+
+        <button
+          type="button"
+          onClick={onDetails}
+          aria-label={`View details of ${title}`}
+          className="mt-auto self-start text-sm font-medium text-primary hover:underline cursor-pointer"
+        >
+          View details →
+        </button>
 
         {/* Metrics - pinned to bottom */}
         {metrics && (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from "react"
 import { Download, Code2, Sparkles, Key } from 'lucide-react'
 import {
     SiReact,
@@ -16,7 +16,6 @@ import {
     SiGit
 } from "react-icons/si";
 import { ABOUT_STATS, PERSONAL_INFO, STATS } from "../../utils/constants";
-import { scrollToSection } from "../../hooks/useScrollSpy";
 import FadeIn from "../animations/FadeIn";
 import RadialGradientBackground from "../backgrounds/RadialGradientBackground";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -57,7 +56,7 @@ const About = () => {
                             <div className='inline-flex items-center gap-2.5 px-5 py-2.5 border border-primary/30 bg-primary/10 rounded-full w-fit'>
                                 <Code2 className='w-4 h-4 text-primary' />
                                 <span className='text-sm text-primary'>
-                                    Full-Stack Developer
+                                    Web Developer & AI Automation
                                 </span>
                                 <Sparkles className='w-4 h-4 text-primary'></Sparkles>
                             </div>
@@ -65,14 +64,14 @@ const About = () => {
 
                         <FadeIn delay={100}>
                             <h2 className='text-4xl lg:text-5xl font-normal text-white leading-tight'>
-                                Crafting Digital Ecperiences That Matter
+                                Crafting Digital Experiences That Matter
                             </h2>
                         </FadeIn>
 
                         <FadeIn delay={200}>
                             <div className='flex flex-col gap-4'>
                                 {PERSONAL_INFO.bio.map((paragraph, index) => (
-                                    <p Key={index} className="text-base text-white/70 leading-relaxed">
+                                    <p key={index} className="text-base text-white/70 leading-relaxed">
                                         {paragraph}
                                     </p>
                                 ))}
@@ -86,7 +85,7 @@ const About = () => {
                                     <div className='absolute -left-4 top-0 w-1 h-full bg-linear-to-b from-primary via-primary/50 to-primary/20 rounded-full '></div>
                                     <div className='text-3xl font-normal text-white mb-2 font-mono'></div>
                                     {stat.value}
-                                    <p className='text-sm text-white/60 leading-sung'>
+                                    <p className='text-sm text-white/60 leading-snug'>
                                         {stat.label}
                                     </p>
                                 </div>
@@ -117,7 +116,7 @@ const About = () => {
                                     </div>
                                     <div className='flex-1'>
                                         <h3 className='text-lg font-semibold text-white mb-2'>Expertise</h3>
-                                        <p className='text-sm text-white/70 leading-relaxed'>Spacialized in building scalable web applications with modern texhnologies and best practices.</p>
+                                        <p className='text-sm text-white/70 leading-relaxed'>Specialized in building scalable web applications with modern technologies and best practices.</p>
                                     </div>
                                 </div>
                             </div>

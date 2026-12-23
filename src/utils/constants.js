@@ -1,17 +1,17 @@
 export const PERSONAL_INFO = {
   name: "Khalid Awan",
-  title: "WordPress Developer & Automation Specialist",
-  email: "khalidawan989@gmail.com",
+  title: "Web Developer & AI Automation",
+  email: "khalidawan3331@gmail.com",
   location: "Islamabad, Pakistan",
   tagline:
   "Building fast, scalable websites and web applications with modern frontend technologies and WordPress.",
 
   resume: "/images/Khalid_Awan_Resume.pdf",
   bio: [
-  "I’m a Web Developer with 4+ years of experience delivering high-quality, business-focused websites using WordPress, Wix, and Shopify, along with working as a Junior React JS Developer.",
-  "My expertise includes custom WordPress themes, WooCommerce solutions, API integrations, and building automation-ready websites that are optimized for performance, SEO, security, and user experience.",
-  "Alongside web development, I specialize in automation bots and chatbots, helping businesses automate customer support, lead generation, bookings, and internal workflows using AI-powered automation systems.",
-  "I handle both front-end and back-end development, ensuring every solution is secure, scalable, and aligned with business goals."
+  "I’m a web developer with 4+ years of experience in WordPress, Wix and Shopify, along with junior-level React.js development, API integration and AI-powered business automation.",
+  "My work covers custom WordPress themes and plugins, WooCommerce stores, payment and CRM integrations, technical SEO, performance and security.",
+  "I also build automation tools: chatbots, content and video bots, lead-generation platforms and outreach dashboards that take repetitive work off a team’s hands.",
+  "I hold a Master of Computer Science and am currently developing my Python and Generative AI skills through a structured, project-based roadmap."
 ],
 };
 
@@ -39,6 +39,7 @@ export const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },

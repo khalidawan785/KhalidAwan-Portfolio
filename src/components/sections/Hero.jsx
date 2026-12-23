@@ -29,7 +29,7 @@ const Hero = () => {
                     <FadeIn delay={100}>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-6 leading-tight">
                         <TextType
-                        text={["Full Stack Web Developer Portfolio",]}
+                        text={["Web Developer & AI Automation",]}
                         typingSpeed={150}
                         pauseDuration={1500}
                         showCursor
@@ -43,8 +43,8 @@ const Hero = () => {
                         /></h1>
                     </FadeIn>
                     <FadeIn delay={200}>
-                        <p className="text-lg text-white/70 max-v-[550px] mb-8">I build modern, fast, and scalable websites using React, JavaScript, and WordPress. 
-  Focused on creating responsive user experiences and high-performance web applications.</p>
+                        <p className="text-lg text-white/70 max-v-[550px] mb-8">I build fast, business-focused websites with WordPress, Shopify and React, 
+  and AI-powered bots and dashboards that automate marketing, outreach and content.</p>
                     </FadeIn>
                     <FadeIn delay={300}>
                         <button onClick={() => scrollToSection('contact')}

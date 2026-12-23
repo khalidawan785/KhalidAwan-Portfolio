@@ -1,6 +1,147 @@
 const img = (name) => `/images/projects/sites/${name}.jpg`;
 
+const app = (name) => `/images/projects/apps/${name}.jpg`;
+
+// AI and automation tools. Screenshots use demo data only.
+const automationProjects = [
+  {
+    id: 101,
+    title: "Lead Intelligence",
+    description:
+      "B2B lead discovery and email outreach platform for US healthcare: finds practices, verifies their websites and contacts, scores leads and runs approved campaigns.",
+    image: app("lead-intelligence"),
+    category: "AI & Automation",
+    technologies: ["Python", "FastAPI", "React", "TypeScript", "SQLite"],
+    features: [
+      "Imports providers from the public NPI registry, CMS data and CSV or Excel files",
+      "Polite website crawler that respects robots.txt and per-site rate limits",
+      "Matches every website to the practice by phone, ZIP, city and name before using a contact",
+      "Email domain checks, duplicate review and a configurable 100-point lead score",
+      "Campaigns with follow-ups, sending limits, reply inbox and opt-out handling; nothing is sent before approval",
+      "CRM with tasks, call list and pipeline",
+    ],
+  },
+  {
+    id: 102,
+    title: "Story Bot Studio",
+    description:
+      "Multi-channel YouTube automation: writes scripts, generates voice-over, renders captioned videos and thumbnails, checks quality and uploads on schedule.",
+    image: app("story-bot-studio"),
+    category: "AI & Automation",
+    technologies: ["Python", "Flask", "Gemini", "FFmpeg", "YouTube API", "GitHub Actions"],
+    features: [
+      "Each channel has its own genre, voice, visual style and YouTube account",
+      "World Trending mode picks topics from Google Trends and news feeds",
+      "Renders Shorts and long videos with motion, captions, music and subtitles",
+      "Video QA checks script, facts, footage and render before anything is published",
+      "SEO, thumbnail, competitor and growth tools in one dashboard",
+      "Daily production runs in the cloud through GitHub Actions",
+    ],
+  },
+  {
+    id: 103,
+    title: "SocialRank AI",
+    description:
+      "Multi-workspace SEO, content and social media operations platform where every metric shows its source and nothing is published without approval.",
+    image: app("socialrank-ai"),
+    category: "AI & Automation",
+    technologies: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Celery", "Docker"],
+    features: [
+      "Workspaces with team roles, invitations and an audit log",
+      "AI Content Studio for Facebook, YouTube and TikTok posts",
+      "Keyword research, competitor tracking and an expert SEO audit",
+      "Publishing calendar and queue protected against duplicate posts",
+      "Public API with scoped keys, quotas and usage logs",
+      "Bot Hub to connect external bots, webhooks and workflows",
+    ],
+  },
+  {
+    id: 104,
+    title: "Provider Finder Pro",
+    description:
+      "Windows desktop app for healthcare outreach: searches the NPI registry, finds provider websites and emails, and manages email campaigns.",
+    image: app("provider-finder-pro"),
+    category: "AI & Automation",
+    technologies: ["Python", "PyQt6", "SQLite", "Supabase", "Chrome Extension"],
+    features: [
+      "Provider search by state, specialty, city or NPI number",
+      "Website and email finder with email verification",
+      "Campaigns with follow-ups, reply and bounce detection and a suppression list",
+      "License system with per-key email quotas and an admin panel",
+      "Companion Chrome extension that extracts emails and fills contact forms",
+      "Shipped as a one-click Windows installer",
+    ],
+  },
+  {
+    id: 105,
+    title: "AI Video Studio",
+    description:
+      "Text-to-video SaaS prototype with styles, credits, plans, a public gallery and an admin panel, routing each job to the cheapest available video model.",
+    image: app("ai-video-studio"),
+    category: "AI & Automation",
+    technologies: ["Next.js", "FastAPI", "SQLite", "FFmpeg", "Google Colab"],
+    features: [
+      "Prompt, style, format and quality controls for each clip",
+      "Model router with fallback across Wan, LTX and premium API providers",
+      "Credit ledger that reserves on submit and refunds failed jobs once",
+      "Email, Google and phone sign-in",
+      "Admin panel for users, jobs, costs and gallery",
+      "Prototype: without a connected AI model it renders demo clips",
+    ],
+  },
+  {
+    id: 106,
+    title: "Bot Hub",
+    description:
+      "One control panel for several video bots: start, stop and update each bot, with separate logins, data and repositories for every one.",
+    image: app("bot-hub"),
+    category: "AI & Automation",
+    technologies: ["Python", "Flask", "GitHub API", "GitHub Actions"],
+    features: [
+      "Every bot dashboard in one browser page, one tab per bot",
+      "Creates a new bot from the master code without copying any secrets",
+      "Updates all bots from the master with a dry run and backup first",
+      "Shows the GitHub Actions status of each bot",
+      "Includes 3D explainer and stick-figure video styles",
+    ],
+  },
+  {
+    id: 107,
+    title: "GrowPilot AI",
+    description:
+      "Integration API that turns YouTube growth and SEO briefs into approved video jobs and hands them safely to the video bot.",
+    image: app("growpilot-ai"),
+    category: "AI & Automation",
+    technologies: ["Python", "FastAPI", "REST API", "Webhooks", "HMAC"],
+    features: [
+      "Content briefs become jobs that can be approved, rejected or cancelled",
+      "Autopilot mode with pause and resume",
+      "Pull-based connector with signed requests and job leases",
+      "Duplicate protection, webhooks and a full audit trail",
+      "Automated tests for the API, signing and connector",
+    ],
+  },
+  {
+    id: 108,
+    title: "Amazon to eBay Research Bot",
+    description:
+      "Product research tool that matches Amazon products with eBay listings, estimates fees and shows only the profitable ones.",
+    image: app("product-research-bot"),
+    category: "AI & Automation",
+    technologies: ["Python", "JavaScript", "eBay API", "Amazon PA-API", "SerpAPI"],
+    features: [
+      "Supports US, UK, Canada, Germany and Australia",
+      "Filters by profit, ROI, match score, rating and reviews",
+      "Product match scoring with image comparison",
+      "Editable marketplace fee settings",
+      "CSV export of results",
+      "Research only: no automatic ordering or fulfilment",
+    ],
+  },
+];
+
 export const projects = [
+  ...automationProjects,
   {
     id: 1,
     title: "ClaimMax RCM",
@@ -143,4 +284,4 @@ export const projects = [
   },
 ];
 
-export const categories = ['All', 'WordPress', 'E-commerce', 'React & Next.js', 'Framer'];
+export const categories = ['All', 'AI & Automation', 'WordPress', 'E-commerce', 'React & Next.js', 'Framer'];

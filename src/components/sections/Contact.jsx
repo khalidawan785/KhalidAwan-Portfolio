@@ -13,7 +13,7 @@ const contactInfo = [
   {
     icon: <Mail className="w-5 h-5 text-primary" />,
     label: 'Email',
-    value: 'khalidawan989@gmail.com',
+    value: 'khalidawan3331@gmail.com',
   },
    {
     icon: <Phone className="w-5 h-5 text-primary" />,
