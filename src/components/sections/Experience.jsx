@@ -1,71 +1,57 @@
-import React from "react";
-import { Briefcase, GraduationCap, Sparkles } from "lucide-react";
-import { experience, education, learning } from "../../data/experience";
-import FadeIn from "../animations/FadeIn";
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { experience } from '../../data/experience'
+import { Hook } from '../ui/Doodles'
 
-const card = "bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-colors duration-300";
+const Experience = () => {
+  const [index, setIndex] = useState(0)
+  const job = experience[index]
+  const move = (step) => setIndex((index + step + experience.length) % experience.length)
 
-const Experience = () => (
-  <section id="experience" className="relative pt-20 bg-black overflow-hidden">
-    <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <FadeIn>
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
-            <Briefcase className="w-4 h-4 text-primary" />
-            <span className="text-sm text-primary font-medium">My Background</span>
+  return (
+    <section id="experience" className="pt-8 lg:pt-16">
+      <div className="wrap">
+        <h2 className="wide outline-text text-[clamp(3rem,10.5vw,9.6rem)] leading-none">Experience</h2>
+
+        <div className="mt-10 grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-10">
+          <div className="flex flex-col">
+            <svg viewBox="0 0 104 76" className="w-24 text-accent" fill="currentColor" aria-hidden="true">
+              <path d="M0 0h48v46L22 76l2-28H0zM62 8h40v38L80 68l2-22H62z" />
+            </svg>
+            <p aria-live="polite" className="wide mt-8 min-h-[9.5rem] max-w-[34em] text-lg leading-relaxed sm:text-xl">{job.description}</p>
+
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {experience.map(({ company, period }, i) => (
+                <li key={company}>
+                  <button
+                    type="button"
+                    aria-pressed={i === index}
+                    onClick={() => setIndex(i)}
+                    className={`h-full w-full border p-5 text-left transition-colors ${i === index ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}
+                  >
+                    <span className="block font-semibold">{company}</span>
+                    <span className={`mt-1 block text-sm ${i === index ? 'text-night-soft' : 'text-soft'}`}>{period}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex items-center gap-4 lg:mt-auto lg:pt-10">
+              <button type="button" onClick={() => move(-1)} aria-label="Previous job" className="icon-btn !bg-ink text-white hover:!bg-accent"><ArrowLeft size={20} /></button>
+              <button type="button" onClick={() => move(1)} aria-label="Next job" className="icon-btn !bg-ink text-white hover:!bg-accent"><ArrowRight size={20} /></button>
+              <Hook className="ml-4" />
+            </div>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-normal text-white">Experience & Education</h2>
-        </div>
-      </FadeIn>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <ol className="lg:col-span-2 space-y-6">
-          {experience.map((job, index) => (
-            <li key={job.company}>
-              <FadeIn delay={index * 80}>
-                <div className={card}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
-                    <h3 className="text-lg font-medium text-white">{job.role}</h3>
-                    <span className="text-sm text-white/50">{job.period}</span>
-                  </div>
-                  <p className="text-primary text-sm mb-3">{job.company}</p>
-                  <p className="text-sm text-white/70 leading-relaxed">{job.description}</p>
-                </div>
-              </FadeIn>
-            </li>
-          ))}
-        </ol>
-
-        <div className="space-y-6">
-          <FadeIn delay={100}>
-            <div className={card}>
-              <h3 className="flex items-center gap-3 text-lg font-medium text-white mb-5">
-                <GraduationCap className="w-5 h-5 text-primary" /> Education
-              </h3>
-              <ul className="space-y-5">
-                {education.map((item) => (
-                  <li key={item.degree}>
-                    <p className="text-sm font-medium text-white">{item.degree}</p>
-                    <p className="text-sm text-white/70">{item.school}</p>
-                    <p className="text-xs text-white/50 mt-1">{item.period}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeIn>
-          <FadeIn delay={200}>
-            <div className={card}>
-              <h3 className="flex items-center gap-3 text-lg font-medium text-white mb-5">
-                <Sparkles className="w-5 h-5 text-primary" /> Currently learning: Generative AI
-              </h3>
-              <p className="text-sm text-white/70 leading-relaxed mb-3"><span className="text-white">Practiced:</span> {learning.practiced}</p>
-              <p className="text-sm text-white/70 leading-relaxed"><span className="text-white">Next:</span> {learning.next}</p>
-            </div>
-          </FadeIn>
+          <div className="flex min-h-[26rem] flex-col justify-end bg-ink p-8 text-white sm:p-12 lg:min-h-[41rem]">
+            <p className="text-lg text-night-soft">{job.period}</p>
+            <p className="wide mt-4 text-3xl leading-tight sm:text-4xl">{job.company}</p>
+            <p className="mt-4 text-lg text-accent">{job.role}</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  )
+}
 
-export default Experience;
+export default Experience

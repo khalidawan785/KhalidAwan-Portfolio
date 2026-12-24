@@ -1,37 +1,33 @@
-import React from 'react'
-import Navbar from './components/layout/Navbar'
-import Hero from './components/sections/Hero'
+import Profile from './components/layout/Profile'
+import Navigation from './components/layout/Navigation'
+import Intro from './components/sections/Intro'
 import About from './components/sections/About'
-import Skills from './components/sections/Skills'
-import Experience from './components/sections/Experience'
-import Projects from './components/sections/Projects'
+import Resume from './components/sections/Resume'
 import Services from './components/sections/Services'
-import Testimonials from './components/sections/Testimonials'
+import Skills from './components/sections/Skills'
+import Portfolio from './components/sections/Portfolio'
+import WhyMe from './components/sections/WhyMe'
+import Pricing from './components/sections/Pricing'
 import Contact from './components/sections/Contact'
-import Footer from './components/layout/Footer'
 import Cursor from './components/ui/Cursor'
 
-
-const App = () => {
-  return (
-    <div className='min-h-screen bg-black '>
-      <Navbar/>
-
-
-      <main>
-        <Hero/>
-        <About/>
-        <Skills/>
-        <Experience/>
-        <Projects/>
-        <Services/>
-        <Testimonials/>
-        <Contact/>
-      </main>
-      <Footer/>
-      <Cursor/>
-    </div>
-  )
-}
+const App = () => (
+  <>
+    <Profile />
+    <Navigation />
+    <main className="layout">
+      <Intro />
+      <About />
+      <Resume />
+      <Services />
+      <Skills />
+      <Portfolio />
+      <WhyMe />
+      <Pricing />
+      <Contact />
+    </main>
+    <Cursor />
+  </>
+)
 
 export default App

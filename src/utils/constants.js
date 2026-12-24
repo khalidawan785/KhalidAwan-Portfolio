@@ -2,6 +2,7 @@ export const PERSONAL_INFO = {
   name: "Khalid Awan",
   title: "Web Developer & AI Automation",
   email: "khalidawan3331@gmail.com",
+  phone: "+92 348 1890050",
   location: "Islamabad, Pakistan",
   tagline:
   "Building fast, scalable websites and web applications with modern frontend technologies and WordPress.",
@@ -18,6 +19,7 @@ export const PERSONAL_INFO = {
 export const SOCIAL_LINKS = {
   github: "https://github.com/khalidawan785",
   linkedin: "https://www.linkedin.com/in/khalid-awan-16ba64192/",
+  whatsapp: "https://wa.me/923481890050",
 };
 
 export const STATS = [
@@ -38,9 +40,11 @@ export const ABOUT_STATS = [
 export const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "resume", label: "Resume" },
   { id: "services", label: "Services" },
+  { id: "skills", label: "Skills" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "why-me", label: "Why me" },
+  { id: "pricing", label: "Pricing" },
   { id: "contact", label: "Contact" },
 ];
