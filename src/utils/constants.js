@@ -18,7 +18,7 @@ export const PERSONAL_INFO = {
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/khalidawan785",
-  linkedin: "https://www.linkedin.com/in/khalid-awan-16ba64192/",
+  linkedin: "https://www.linkedin.com/in/khalid-awan785/",
   whatsapp: "https://wa.me/923481890050",
 };
 

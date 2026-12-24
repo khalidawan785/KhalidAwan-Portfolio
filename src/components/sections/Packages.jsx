@@ -19,17 +19,17 @@ const Packages = () => (
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-12">
           {packages.map(({ name, includes }) => (
-            <article key={name} className="flex flex-col border border-[#d9d9d9] p-8 sm:p-12">
+            <article key={name} className="flip flex flex-col border border-[#d9d9d9] p-8 sm:p-12">
               <h3 className="font-semibold">{name}</h3>
               <p className="wide mt-4 text-3xl xl:text-4xl">Custom quote</p>
               <p className="mt-2 text-soft">Priced for your project</p>
               <div className="mt-6 flex items-center justify-between gap-4">
-                <span className="bg-ink px-6 py-2.5 font-semibold text-white">Includes</span>
+                <span className="flip-chip bg-ink px-6 py-2.5 font-semibold text-white">Includes</span>
                 <Hook className="w-28 -scale-x-100" />
               </div>
               <ul className="mb-10 mt-7 space-y-4 text-soft">
                 {includes.map((item) => (
-                  <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b5b5b5]" />{item}</li>
+                  <li key={item} className="flex gap-3"><span aria-hidden="true" className="flip-dot mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b5b5b5]" />{item}</li>
                 ))}
               </ul>
               <a href="#contact" className="btn btn-line mt-auto !min-h-12">Get a quote</a>

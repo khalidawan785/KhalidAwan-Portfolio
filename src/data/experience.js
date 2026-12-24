@@ -2,7 +2,8 @@ export const experience = [
   {
     company: "MedSole RCM",
     image: "/images/companies/medsole.webp",
-    website: "https://medsolercm.com/",
+    imageAlt: "MedSole RCM website",
+    linkedin: "https://www.linkedin.com/company/medsole-rcm",
     role: "WordPress Developer",
     period: "May 2026 – Present",
     description:
@@ -10,8 +11,8 @@ export const experience = [
   },
   {
     company: "Lynxify - Website & Digital Design Agency",
-    image: "/images/companies/lynxify.webp",
-    website: "https://lynxify.agency/",
+    image: "/images/companies/lynxify-linkedin.webp",
+    linkedin: "https://www.linkedin.com/company/lynxifysol",
     role: "WordPress Developer",
     period: "Feb 2025 – Jun 2026",
     description:
@@ -19,8 +20,8 @@ export const experience = [
   },
   {
     company: "OBS Technologia Pvt. Ltd.",
-    image: "/images/companies/obs.webp",
-    website: "https://www.obstechnologia.com/",
+    image: "/images/companies/obs-linkedin.webp",
+    linkedin: "https://www.linkedin.com/company/obs-technologia",
     role: "WordPress Developer",
     period: "Jan 2024 – Feb 2025",
     description:
@@ -28,12 +29,22 @@ export const experience = [
   },
   {
     company: "DevBunch Private Limited",
-    image: "/images/companies/devbunch.webp",
-    website: "https://devbunch.com/",
+    image: "/images/companies/devbunch-linkedin.webp",
+    linkedin: "https://www.linkedin.com/company/devbunch",
     role: "WordPress Developer",
     period: "Mar 2022 – Dec 2023",
     description:
       "Implemented front-end website layouts and supported WordPress development projects.",
+  },
+  {
+    company: "AI & Automation",
+    image: "/images/projects/apps/bot-hub.jpg",
+    imageAlt: "Bot Hub control panel",
+    link: { href: "#bots", label: "See the bots" },
+    role: "Bots, chatbots and workflows",
+    period: "8 bots and tools built",
+    description:
+      "Build bots and automation tools for lead finding, email outreach, YouTube videos, social media and product research, plus chatbots and workflows that connect to CRMs, Google Sheets and APIs.",
   },
 ];
 

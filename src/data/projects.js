@@ -3,7 +3,7 @@ const img = (name) => `/images/projects/sites/${name}.jpg`;
 const app = (name) => `/images/projects/apps/${name}.jpg`;
 
 // AI and automation tools. Screenshots use demo data only.
-const automationProjects = [
+export const automationProjects = [
   {
     id: 101,
     title: "Lead Intelligence",
@@ -148,8 +148,8 @@ export const projects = [
     description:
       "Medical billing company website for a California-based RCM provider serving practices in all 50 states, with lead capture and free-analysis forms.",
     image: img("claimmaxrcm-com"),
-    category: "WordPress",
-    technologies: ["WordPress", "Elementor", "SEO", "Lead Forms"],
+    category: "React & Next.js",
+    technologies: ["Next.js", "React.js", "SEO", "Lead Forms"],
     demoUrl: "https://claimmaxrcm.com/",
   },
   {
@@ -158,8 +158,8 @@ export const projects = [
     description:
       "Texas-based medical billing company website with service pages, consultation booking, and conversion-focused landing sections.",
     image: img("oneosevenrcm-com"),
-    category: "WordPress",
-    technologies: ["WordPress", "Elementor", "SEO", "Lead Forms"],
+    category: "React & Next.js",
+    technologies: ["Next.js", "React.js", "SEO", "Lead Forms"],
     demoUrl: "https://oneosevenrcm.com/",
   },
   {
@@ -284,4 +284,4 @@ export const projects = [
   },
 ];
 
-export const categories = ['All', 'AI & Automation', 'WordPress', 'E-commerce', 'React & Next.js', 'Framer'];
+export const categories = ['All', 'AI & Automation', 'WordPress', 'E-commerce', 'React & Next.js'];

@@ -46,7 +46,17 @@
   .sweep[data-step="1"] .letter { color: var(--color-accent); -webkit-text-stroke-color: var(--color-accent); }
   .sweep .letter { transition-delay: calc(var(--i, 0) * 60ms); }
   .sweep[data-step="2"] .letter { color: var(--color-ink); -webkit-text-stroke-color: var(--color-ink); }
-  .reflect { -webkit-box-reflect: below -.3em linear-gradient(transparent 45%, rgb(0 0 0 / .45)); }
+  /* Clips the leaving role at the top, with room for the blur elsewhere */
+  .roles { clip-path: inset(-.1em -.3em -.2em -.3em); }
+  .role-name { position: relative; display: inline-block; }
+  .role-name[data-active="false"] { pointer-events: none; }
+  .role-name[data-active="false"] span { color: #777; -webkit-text-stroke-color: #777; }
+  .role-mirror {
+    position: absolute; left: 0; top: .82em; transform: scaleY(-1); pointer-events: none;
+    -webkit-mask-image: linear-gradient(transparent 45%, rgb(0 0 0 / .45)); mask-image: linear-gradient(transparent 45%, rgb(0 0 0 / .45));
+  }
+  .role-name .role-mirror { transition: opacity .6s; transition-delay: 0s; }
+  .role-name[data-active="false"] .role-mirror { opacity: 0; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
@@ -55,7 +65,7 @@
   }
   .btn-solid { background: var(--color-ink); color: #fff; }
   .btn-line { background: transparent; }
-  .btn-solid:hover, .btn-line:hover { background: var(--color-accent); border-color: var(--color-accent); color: #000; }
+  .btn-solid:hover, .btn-line:hover { background: var(--color-ink); border-color: var(--color-accent); color: var(--color-accent); }
   .disc {
     display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
     width: 9.4rem; height: 9.4rem; border-radius: 50%; font-weight: 600; text-align: center;
@@ -128,3 +138,16 @@
 [data-cursor="active"] .cursor-ring { scale: 1.6; }
 html:is([data-cursor="on"], [data-cursor="active"]),
 html:is([data-cursor="on"], [data-cursor="active"]) * { cursor: none !important; }
+
+/* Cards that turn black with orange text on hover.
+   Outside the layers so it wins over the text colour utilities. */
+.flip { transition: background-color .3s, border-color .3s, color .3s; }
+.flip :is(p, h3, h4, ul, span, .btn) { transition: background-color .3s, border-color .3s, color .3s; }
+@media (hover: hover) {
+  .flip:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-accent); }
+  .flip:hover :is(p, h3, h4, ul, span) { color: var(--color-accent); }
+  .flip:hover .flip-dot { background: var(--color-accent); }
+  .flip:hover .flip-chip { background: var(--color-accent); color: #000; }
+  .flip:hover .btn { border-color: var(--color-accent); color: var(--color-accent); }
+  .flip:hover .btn:hover { background: var(--color-accent); color: #000; }
+}

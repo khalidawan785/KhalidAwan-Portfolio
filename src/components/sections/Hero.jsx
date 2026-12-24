@@ -23,43 +23,59 @@ const ease = [0.16, 1, 0.3, 1]
 
 const ROLES = ['WEB DEVELOPER', 'AI AUTOMATION', 'SHOPIFY EXPERT']
 
-// Once a role has rolled in, orange runs through its letters and fades back out.
+// Once a role is in place, orange runs through its letters and fades back out.
 // Hovering does the same.
-const RoleName = ({ text, still }) => {
+const RoleName = ({ text, active, still }) => {
   const [on, setOn] = useState(false)
   useEffect(() => {
-    if (still) return
-    const timers = [setTimeout(() => setOn(true), 700), setTimeout(() => setOn(false), 2300)]
+    if (still || !active) return
+    const timers = [setTimeout(() => setOn(true), 800), setTimeout(() => setOn(false), 2500)]
     return () => timers.forEach(clearTimeout)
-  }, [still])
-  return <span className="letters inline-block" data-on={on}><Letters text={text} /></span>
+  }, [active, still])
+  return (
+    <span className="letters role-name" data-on={on} data-active={active}>
+      <Letters text={text} />
+      <span className="role-mirror"><Letters text={text} /></span>
+    </span>
+  )
 }
 
-// Outline title that rolls through what Khalid does
+const ROLE_SLOTS = {
+  below: { y: '3em', opacity: 0, filter: 'blur(0.09em)' },
+  next: { y: '1.85em', opacity: 0.6, filter: 'blur(0.05em)' },
+  active: { y: '0em', opacity: 1, filter: 'blur(0em)' },
+  gone: { y: '-1.1em', opacity: 0, filter: 'blur(0.05em)' },
+}
+
+// Outline title that moves through what Khalid does. The next role waits
+// blurred underneath, then rises into focus as the current one leaves.
 const Roles = () => {
-  const [index, setIndex] = useState(0)
+  const [step, setStep] = useState(0)
   const still = useReducedMotion()
   useEffect(() => {
     if (still) return
-    const timer = setInterval(() => setIndex((i) => (i + 1) % ROLES.length), 4200)
+    const timer = setInterval(() => setStep((n) => n + 1), 4200)
     return () => clearInterval(timer)
   }, [still])
 
   return (
-    <div className="reflect mb-10 mt-12 h-[1.1em] overflow-hidden text-[clamp(1.9rem,5.6vw,5.7rem)] leading-[1.1] lg:mt-16">
+    <div className="roles relative mb-4 mt-12 h-[3.1em] text-[clamp(1.9rem,5.6vw,5.7rem)] leading-[1.1] lg:mt-16">
       <span className="sr-only">Web developer, AI automation and Shopify expert</span>
-      <AnimatePresence mode="wait">
-        <Motion.p
-          key={index}
-          aria-hidden="true"
-          className="wide outline-text whitespace-nowrap"
-          initial={{ y: '100%' }}
-          animate={{ y: 0 }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
-        >
-          <RoleName text={ROLES[index]} still={still} />
-        </Motion.p>
+      <AnimatePresence initial={false}>
+        {[step, step + 1].map((n) => (
+          <Motion.p
+            key={n}
+            aria-hidden="true"
+            className="wide outline-text absolute left-0 top-0 whitespace-nowrap"
+            variants={ROLE_SLOTS}
+            initial="below"
+            animate={n === step ? 'active' : 'next'}
+            exit="gone"
+            transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+          >
+            <RoleName text={ROLES[n % ROLES.length]} active={n === step} still={still} />
+          </Motion.p>
+        ))}
       </AnimatePresence>
     </div>
   )
