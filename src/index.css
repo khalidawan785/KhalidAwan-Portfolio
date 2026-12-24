@@ -149,3 +149,21 @@
     transparent 100%
   );
 }
+
+/* Custom mouse cursor (see Cursor.jsx). Difference blending keeps it visible
+   on white, black and photos. */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 2000; pointer-events: none;
+  opacity: 0; mix-blend-mode: difference;
+}
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
+.cursor-ring {
+  width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  border: 1.5px solid #fff; border-radius: 50%;
+  transition: scale .25s cubic-bezier(.16, 1, .3, 1), opacity .2s;
+}
+[data-cursor="on"] :is(.cursor-dot, .cursor-ring),
+[data-cursor="active"] :is(.cursor-dot, .cursor-ring) { opacity: 1; }
+[data-cursor="active"] .cursor-ring { scale: 1.6; }
+html:is([data-cursor="on"], [data-cursor="active"]),
+html:is([data-cursor="on"], [data-cursor="active"]) * { cursor: none !important; }

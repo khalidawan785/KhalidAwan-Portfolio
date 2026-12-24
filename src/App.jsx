@@ -9,6 +9,7 @@ import Services from './components/sections/Services'
 import Testimonials from './components/sections/Testimonials'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
+import Cursor from './components/ui/Cursor'
 
 
 const App = () => {
@@ -28,6 +29,7 @@ const App = () => {
         <Contact/>
       </main>
       <Footer/>
+      <Cursor/>
     </div>
   )
 }
