@@ -1,6 +1,8 @@
 export const experience = [
   {
     company: "MedSole RCM",
+    image: "/images/companies/medsole.webp",
+    website: "https://medsolercm.com/",
     role: "WordPress Developer",
     period: "May 2026 – Present",
     description:
@@ -8,6 +10,8 @@ export const experience = [
   },
   {
     company: "Lynxify - Website & Digital Design Agency",
+    image: "/images/companies/lynxify.webp",
+    website: "https://lynxify.agency/",
     role: "WordPress Developer",
     period: "Feb 2025 – Jun 2026",
     description:
@@ -15,6 +19,8 @@ export const experience = [
   },
   {
     company: "OBS Technologia Pvt. Ltd.",
+    image: "/images/companies/obs.webp",
+    website: "https://www.obstechnologia.com/",
     role: "WordPress Developer",
     period: "Jan 2024 – Feb 2025",
     description:
@@ -22,6 +28,8 @@ export const experience = [
   },
   {
     company: "DevBunch Private Limited",
+    image: "/images/companies/devbunch.webp",
+    website: "https://devbunch.com/",
     role: "WordPress Developer",
     period: "Mar 2022 – Dec 2023",
     description:

@@ -1,159 +1,120 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Prata&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tektur:wght@400..900&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
-@theme{
-  --font-display: "Urbanist", sans-serif;
-  --breakpoint-3xl: 1920px;
-  --color-primary: #8DFF69;
+@theme inline {
+  --font-serif: "Roboto Serif", Georgia, serif;
+  --color-page: #ffffff;
+  --color-ink: #0d0d0d;
+  --color-soft: #565b61;
+  --color-line: #e2e2e2;
+  --color-panel: #f3f3f3;
+  --color-accent: #ff6a00;
+  --color-accent-text: #b84a00;
+  --color-night-line: #333333;
+  --color-night-soft: #a3a3a3;
 }
 
-@layer base{
-  html{
-    font-family: var(--font-display);
-    scroll-behavior: smooth;
+@layer base {
+  html { font-family: var(--font-serif); scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-accent); color: #000; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 81rem); margin-inline: auto; }
+  .section { padding-block: clamp(4.5rem, 8vw, 8rem); }
+
+  /* One serif family; headings use its wide cut */
+  .wide { font-stretch: 125%; font-weight: 600; letter-spacing: -0.015em; }
+  .title { font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.15; }
+  .rule { position: relative; height: 1.5px; background: currentColor; margin-top: .9rem; }
+  .rule::after {
+    content: ""; position: absolute; right: -10px; top: 50%; translate: 0 -50%;
+    width: 20px; height: 20px; border-radius: 50%; background: currentColor;
   }
-  body{
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: #000000;
-    color: #ffffff;
-    overflow-x: hidden;
+  /* The fill is painted over the inner half of the stroke, which hides the
+     overlapping contours inside variable-font glyphs */
+  .outline-text { color: var(--fill, #fff); -webkit-text-stroke: 2px var(--stroke, #b0b0b0); paint-order: stroke fill; }
+
+  /* Colour runs through the letters one by one */
+  .letters span, .sweep .letter {
+    transition: color .35s, -webkit-text-stroke-color .35s;
+    transition-delay: calc(var(--i, 0) * 32ms);
   }
+  .letters:hover span, .letters[data-on="true"] span,
+  .sweep[data-step="1"] .letter { color: var(--color-accent); -webkit-text-stroke-color: var(--color-accent); }
+  .sweep .letter { transition-delay: calc(var(--i, 0) * 60ms); }
+  .sweep[data-step="2"] .letter { color: var(--color-ink); -webkit-text-stroke-color: var(--color-ink); }
+  .reflect { -webkit-box-reflect: below -.3em linear-gradient(transparent 45%, rgb(0 0 0 / .45)); }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar{
-  width: 10px;
-}
-
-::-webkit-scrollbar-thumb{
-  background: linear-gradient(180deg, #8DFF69, #6FE047);
-  border-radius: 5px;
-}
-::-webkit-scrollbar-track{
-  background: #000000;
-}
-::-webkit-scrollbar-thumb:hover{
-  background: linear-gradient(180deg, #A8FF8D, #5BC92E);
-}
-
-/* FireFox Scrollbar */
-*{
-  scrollbar-width: thin;
-  scrollbar-color: #6FE047 #0a0a0a;
-}
-
-/* Hide Scrollbar for Carousel */
-.hide-scrollbar{
-  -ms-overflow-style:none;
-  scrollbar-width: none;
-}
-
-.hide-scrollbar::-webkit-scrollbar{
-  display: none;
-  scrollbar-width: none;
-}
-
-/* Animation Keyframes */
-
-@keyframes fadeIn{
-  from{
-    opacity: 0;
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    min-height: 3.6rem; padding: 0 2rem; font-weight: 600; border: 1.5px solid var(--color-ink);
+    transition: background-color .25s, color .25s, border-color .25s;
   }
-  to {
-    opacity: 1;
+  .btn-solid { background: var(--color-ink); color: #fff; }
+  .btn-line { background: transparent; }
+  .btn-solid:hover, .btn-line:hover { background: var(--color-accent); border-color: var(--color-accent); color: #000; }
+  .disc {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    width: 9.4rem; height: 9.4rem; border-radius: 50%; font-weight: 600; text-align: center;
+    background: var(--color-ink); color: #fff; transition: background-color .25s, color .25s;
   }
-}
-
-@keyframes pulse {
-  
-  0%,
-  100%{
-    opacity: 0.3;;
+  .disc:hover { background: var(--color-accent); color: #000; }
+  .icon-btn {
+    display: grid; place-items: center; flex-shrink: 0; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+    background: var(--color-panel); transition: background-color .25s, color .25s;
   }
-  50%{
-    opacity: 0.5;
+  .icon-btn:hover { background: var(--color-accent); color: #000; }
+  .icon-btn-dark { background: transparent; border: 1px solid var(--color-night-line); }
+  .field {
+    display: block; width: 100%; padding: .6rem 0; background: transparent; outline: none; font-weight: 400;
+    border-bottom: 1px solid #4a4a4a; border-radius: 0;
   }
+  .field::placeholder { color: var(--color-night-soft); }
+  .field:focus { border-color: var(--color-accent); }
 }
 
-/* Utility Classes */
-
-.animate-fadeIn{
-  animation: fadeIn 3s ease-in-out infinite;
-}
-.animate-pulse{
-  animation: pulse 3s ease-in-out infinite;
+/* Hero portrait: static on small screens, tucked under the name on large ones */
+.hero-figure { width: calc(100% + 1.25rem); max-width: 38rem; margin-left: -1.25rem; }
+@media (min-width: 1024px) {
+  .hero { min-height: calc(36vw + 13rem); }
+  .hero-figure { position: absolute; left: 0; bottom: 0; width: 36vw; max-width: none; margin: 0; }
 }
 
-.animate-spin-slow{
-  animation: spin 8s linear infinite;
+.marquee { overflow: hidden; }
+.marquee-row { display: flex; width: max-content; }
+.marquee-fade { mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+
+/* Mask for RiseText; the padding keeps descenders and accents from being cut */
+.rise-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .12em .05em .16em; margin: -.12em -.05em -.16em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-row { animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee-row { animation-play-state: paused; }
+  .badge-text { animation: turn 16s linear infinite; transform-origin: center; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .wave { display: inline-block; transform-origin: 70% 75%; animation: wave 1.6s 1.4s ease-in-out 2; }
+  @keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10%, 30%, 50% { rotate: 16deg; } 20%, 40% { rotate: -10deg; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: .01ms !important; }
+  .marquee { overflow-x: auto; }
 }
 
-@keyframes spin {
-  from{
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* line clamp */
-.line-clamp-2{
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-boc-orient: verticle;
-  overflow: hidden;
-}
-.line-clamp-3{
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-}
-
-
-.marquee-track{
-  display:flex;
-  width:max-content;
-  animation: marquee 25s linear infinite;
-}
-
-@keyframes marquee{
-  0%{
-    transform:translateX(0);
-  }
-  100%{
-    transform:translateX(-50%);
-  }
-}
-
-.marquee-track:hover{
-  animation-play-state: paused;
-}
-
-.marquee-mask{
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 15%,
-    black 85%,
-    transparent 100%
-  );
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 15%,
-    black 85%,
-    transparent 100%
-  );
+/* Project captions: on hover with a mouse, always visible on touch */
+.shot figcaption { transition: opacity .25s, translate .25s; }
+@media (hover: hover) {
+  .shot:not(:hover):not(:focus-visible) figcaption { opacity: 0; translate: 0 .75rem; }
 }
 
 /* Custom mouse cursor (see Cursor.jsx). Difference blending keeps it visible
    on white, black and photos. */
 .cursor-dot, .cursor-ring {
-  position: fixed; top: 0; left: 0; z-index: 2000; pointer-events: none;
+  position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none;
   opacity: 0; mix-blend-mode: difference;
 }
 .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
