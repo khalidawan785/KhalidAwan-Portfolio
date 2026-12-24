@@ -1,17 +1,38 @@
-import React, { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
-import { Check, ExternalLink, X } from "lucide-react";
+import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { Check, ExternalLink, ShieldCheck, X } from 'lucide-react'
 
-// Native <dialog>: focus trapping and Escape come from the browser
+const Block = ({ title, children }) => (
+  <section className="mt-8">
+    <h4 className="wide text-lg">{title}</h4>
+    {children}
+  </section>
+)
+
+const IconList = ({ items, icon }) => {
+  const Icon = icon
+  return (
+    <ul className="mt-4 space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 leading-relaxed"><Icon size={17} className="mt-1 shrink-0 text-accent-text" aria-hidden="true" />{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+// Native <dialog>: focus trapping and Escape come from the browser.
+// On wide screens the screenshot and the text scroll separately; on small
+// screens the whole dialog scrolls.
 const ProjectModal = ({ project, onClose }) => {
-  const dialogRef = useRef(null);
+  const dialogRef = useRef(null)
+  const { title, category, image, description, steps, features, safeguards, technologies, demoUrl } = project
 
   useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialogRef.current?.showModal();
-    return () => { document.body.style.overflow = previous; };
-  }, []);
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    dialogRef.current?.showModal()
+    return () => { document.body.style.overflow = previous }
+  }, [])
 
   return createPortal(
     <dialog
@@ -19,51 +40,48 @@ const ProjectModal = ({ project, onClose }) => {
       onClose={onClose}
       onClick={(e) => e.target === dialogRef.current && onClose()}
       aria-labelledby="project-modal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-page text-ink backdrop:bg-black/70"
+      className="popup m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-6xl overflow-y-auto rounded-2xl border border-line bg-page text-ink backdrop:bg-black/70 lg:overflow-hidden"
     >
-      <div className="p-5 sm:p-8">
-        <div className="flex items-start justify-between gap-4 mb-6">
+      <div className="flex flex-col p-5 sm:p-8 lg:max-h-[90vh]">
+        <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <p className="font-medium text-accent-text mb-1">{project.category}</p>
-            <h3 id="project-modal-title" className="wide text-2xl sm:text-3xl">{project.title}</h3>
+            <p className="mb-1 font-medium text-accent-text">{category}</p>
+            <h3 id="project-modal-title" className="wide text-2xl sm:text-3xl">{title}</h3>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close details" className="icon-btn shrink-0">
-            <X className="w-5 h-5" />
-          </button>
+          <button type="button" onClick={onClose} aria-label="Close details" className="icon-btn shrink-0"><X size={20} /></button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div tabIndex={0} aria-label={`${project.title} screenshots`} className="max-h-[320px] lg:max-h-[60vh] overflow-y-auto rounded-xl border border-line">
-            <img src={project.image} alt={`${project.title} screenshots`} className="block w-full h-auto" />
+        <div className="grid min-h-0 gap-8 lg:h-[62vh] lg:grid-cols-2 lg:grid-rows-1">
+          <div tabIndex={0} role="group" aria-label={`${title} screenshots`} className="popup-scroll max-h-80 overflow-y-auto rounded-xl border border-line lg:max-h-none">
+            <img src={image} alt={`${title} screenshots`} className="block h-auto w-full" />
           </div>
-          <div>
-            <p className="text-soft leading-relaxed mb-6">{project.description}</p>
-            {project.features && (
-              <ul className="space-y-3 mb-6">
-                {project.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-ink leading-relaxed">
-                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-accent-text" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+          <div tabIndex={0} role="group" aria-label={`${title} details`} className="popup-scroll lg:overflow-y-auto lg:pr-5">
+            <p className="leading-relaxed text-soft">{description}</p>
+            {steps && (
+              <Block title="How it works">
+                <ol className="mt-4 space-y-3">
+                  {steps.map((step, i) => (
+                    <li key={step} className="flex gap-3 leading-relaxed"><span aria-hidden="true" className="wide w-4 shrink-0 text-accent-text">{i + 1}</span>{step}</li>
+                  ))}
+                </ol>
+              </Block>
             )}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.technologies.map((tech) => (
-                <span key={tech} className="px-3 py-1 text-sm bg-panel rounded-md">{tech}</span>
-              ))}
-            </div>
-            {project.demoUrl && (
-              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-                Visit website <ExternalLink className="w-4 h-4" />
-              </a>
+            {features && <Block title="Main features"><IconList items={features} icon={Check} /></Block>}
+            {safeguards && <Block title="Safety and control"><IconList items={safeguards} icon={ShieldCheck} /></Block>}
+            <Block title="Built with">
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {technologies.map((tech) => <li key={tech} className="rounded-md bg-panel px-3 py-1 text-sm">{tech}</li>)}
+              </ul>
+            </Block>
+            {demoUrl && (
+              <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">Visit website <ExternalLink size={16} /></a>
             )}
           </div>
         </div>
       </div>
     </dialog>,
     document.body
-  );
-};
+  )
+}
 
-export default ProjectModal;
+export default ProjectModal

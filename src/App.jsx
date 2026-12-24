@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
+import { watchSectionLinks } from './utils/smoothScroll'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
@@ -10,9 +12,12 @@ import Packages from './components/sections/Packages'
 import Education from './components/sections/Education'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
+import QuickContact from './components/layout/QuickContact'
 import Cursor from './components/ui/Cursor'
 
-const App = () => (
+const App = () => {
+  useEffect(watchSectionLinks, [])
+  return (
   <MotionConfig reducedMotion="user">
     <Navbar />
     <main>
@@ -27,8 +32,10 @@ const App = () => (
       <Contact />
     </main>
     <Footer />
+    <QuickContact />
     <Cursor />
   </MotionConfig>
-)
+  )
+}
 
 export default App

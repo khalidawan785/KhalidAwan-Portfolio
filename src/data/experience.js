@@ -39,7 +39,7 @@ export const experience = [
     company: "AI & Automation",
     image: "/images/projects/apps/bot-hub.jpg",
     imageAlt: "Bot Hub control panel",
-    link: { href: "#bots", label: "See the bots" },
+    link: { href: "#projects", label: "See the bots", category: "AI & Automation" },
     role: "Bots, chatbots and workflows",
     period: "8 bots and tools built",
     description:

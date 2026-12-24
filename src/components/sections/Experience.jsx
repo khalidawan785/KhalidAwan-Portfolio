@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion as Motion } from 'motion/react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { experience } from '../../data/experience'
-import { automationProjects } from '../../data/projects'
+import { showProjects } from '../../utils/showProjects'
 import { Hook } from '../ui/Doodles'
-import ProjectModal from '../ui/ProjectModal'
-import { FadeUp, RiseText } from '../ui/Reveal'
+import { RiseText } from '../ui/Reveal'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -21,36 +20,6 @@ const SweepTitle = ({ text }) => {
     <h2 data-step={step} onMouseEnter={start} onMouseLeave={stop} className="sweep wide outline-text w-fit text-[clamp(3rem,10.5vw,9.6rem)] leading-none">
       <RiseText text={text} by="letter" />
     </h2>
-  )
-}
-
-// What each bot does, in short. The full feature list opens in the dialog.
-const Bots = () => {
-  const [open, setOpen] = useState(null)
-  return (
-    <div id="bots" className="scroll-mt-28 pt-20 lg:pt-28">
-      <h3 className="wide text-3xl sm:text-4xl lg:text-5xl"><RiseText text="Bots I have built" accent="Bots" /></h3>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {automationProjects.map((bot, i) => (
-          <li key={bot.id}>
-            <FadeUp delay={(i % 4) * 0.08} className="h-full">
-              <article className="flip flex h-full flex-col border border-line p-6">
-                <h4 className="wide text-xl leading-tight">{bot.title}</h4>
-                <p className="mt-3 text-soft">{bot.description}</p>
-                <ul className="mb-6 mt-5 space-y-2.5 text-sm text-soft">
-                  {bot.features.slice(0, 3).map((feature) => (
-                    <li key={feature} className="flex gap-2.5"><span aria-hidden="true" className="flip-dot mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b5b5b5]" />{feature}</li>
-                  ))}
-                </ul>
-                <p className="mt-auto text-sm font-semibold">{bot.technologies.join(', ')}</p>
-                <button type="button" onClick={() => setOpen(bot)} aria-label={`Details of ${bot.title}`} className="btn btn-line mt-5 !min-h-11">Full details</button>
-              </article>
-            </FadeUp>
-          </li>
-        ))}
-      </ul>
-      {open && <ProjectModal project={open} onClose={() => setOpen(null)} />}
-    </div>
   )
 }
 
@@ -120,7 +89,7 @@ const Experience = () => {
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-lg">
                     <p className="text-accent">{job.role}</p>
                     {job.link
-                      ? <a href={job.link.href} className="flex items-center gap-1 underline underline-offset-4 hover:text-accent">{job.link.label} <ArrowDown size={18} /></a>
+                      ? <a href={job.link.href} onClick={(e) => { e.preventDefault(); showProjects(job.link.category) }} className="flex items-center gap-1 underline underline-offset-4 hover:text-accent">{job.link.label} <ArrowDown size={18} /></a>
                       : <a href={job.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 underline underline-offset-4 hover:text-accent">LinkedIn <ArrowUpRight size={18} /></a>}
                   </div>
                 </div>
@@ -128,7 +97,6 @@ const Experience = () => {
             </AnimatePresence>
           </div>
         </div>
-        <Bots />
       </div>
     </section>
   )

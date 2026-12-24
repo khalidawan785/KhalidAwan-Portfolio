@@ -14,10 +14,11 @@
 }
 
 @layer base {
-  html { font-family: var(--font-serif); scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html { font-family: var(--font-serif); scroll-padding-top: 5rem; }
   body { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   button { cursor: pointer; }
   ::selection { background: var(--color-accent); color: #000; }
+  section:focus { outline: none; }
   :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 }
 
@@ -110,7 +111,6 @@
   @keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10%, 30%, 50% { rotate: 16deg; } 20%, 40% { rotate: -10deg; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, ::before, ::after { transition-duration: .01ms !important; }
   .marquee { overflow-x: auto; }
 }
@@ -151,3 +151,17 @@ html:is([data-cursor="on"], [data-cursor="active"]) * { cursor: none !important;
   .flip:hover .btn { border-color: var(--color-accent); color: var(--color-accent); }
   .flip:hover .btn:hover { background: var(--color-accent); color: #000; }
 }
+
+/* Always-visible scrollbar, so it is clear that the popup text scrolls */
+.popup-scroll { scrollbar-width: thin; scrollbar-color: var(--color-accent) var(--color-panel); }
+@media (width >= 64rem) { .popup-scroll { overscroll-behavior: contain; } }
+
+/* Contact tabs on the right edge: the name slides out on hover and focus */
+.side-tab {
+  display: flex; align-items: center; height: 2.75rem; padding-inline: .6rem; border-radius: .6rem 0 0 .6rem;
+  background: var(--color-ink); color: #fff; font-weight: 600; box-shadow: 0 0 0 1px var(--color-night-line);
+  transition: color .25s;
+}
+.side-tab span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s, margin .3s; }
+.side-tab:hover, .side-tab:focus-visible { color: var(--color-accent); }
+.side-tab:hover span, .side-tab:focus-visible span { max-width: 6rem; margin-inline: .6rem .3rem; }

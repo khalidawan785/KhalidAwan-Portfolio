@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { categories, projects } from '../../data/projects'
+import { scrollToSection } from '../../utils/smoothScroll'
+import { onShowProjects } from '../../utils/showProjects'
 import { SectionTitle, Squiggle } from '../ui/Doodles'
 import ProjectCard from '../ui/ProjectCard'
 import ProjectModal from '../ui/ProjectModal'
@@ -20,12 +23,18 @@ const Projects = () => {
   const [category, setCategory] = useState('All')
   const [showAll, setShowAll] = useState(false)
   const [openProject, setOpenProject] = useState(null)
+  const sectionRef = useRef(null)
+  // Render the new cards first, so the scroll starts from the new page height
+  useEffect(() => onShowProjects((name) => {
+    flushSync(() => { setCategory(name); setShowAll(true) })
+    scrollToSection(sectionRef.current)
+  }), [])
 
   const matching = category === 'All' ? ordered : ordered.filter((p) => p.category === category)
   const visible = showAll ? matching : matching.slice(0, FIRST_VIEW)
 
   return (
-    <section id="projects" className="section bg-ink text-white">
+    <section ref={sectionRef} id="projects" className="section bg-ink text-white">
       <div className="wrap relative">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionTitle accent="Project">Latest Project</SectionTitle>
