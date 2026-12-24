@@ -1,9 +1,8 @@
 export const experience = [
   {
     company: "MedSole RCM",
-    image: "/images/companies/medsole.webp",
-    imageAlt: "MedSole RCM website",
-    linkedin: "https://www.linkedin.com/company/medsole-rcm",
+    image: "/images/companies/medsole-linkedin.webp",
+    linkedin: "https://www.linkedin.com/company/medsolercm",
     role: "WordPress Developer",
     period: "May 2026 – Present",
     description:
